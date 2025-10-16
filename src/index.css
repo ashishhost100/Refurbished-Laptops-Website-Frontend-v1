@@ -1,0 +1,333 @@
+@import 'tailwindcss';
+
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none; /* Internet Explorer 10+ */
+    scrollbar-width: none; /* Firefox */
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none; /* Safari and Chrome */
+  }
+}
+
+@layer base {
+  :root {
+    --font-sans:
+      Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial,
+      Noto Sans, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
+  }
+  html {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    background-color: #f8f6f3;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Custom scrollbar for brand filter */
+  .brand-filter-scroll::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .brand-filter-scroll::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 3px;
+  }
+
+  .brand-filter-scroll::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 3px;
+  }
+
+  .brand-filter-scroll::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+  }
+
+  /* Hero Section Animations */
+  @keyframes scroll {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-scroll {
+    animation: scroll 30s linear infinite;
+    will-change: transform;
+  }
+
+  .animate-scroll:hover {
+    animation-play-state: paused;
+  }
+
+  /* Mobile animation optimizations */
+  @media (max-width: 768px) {
+    .animate-scroll {
+      animation: scroll 25s linear infinite; /* Slightly faster on mobile */
+    }
+  }
+
+  .animate-fade-in-up {
+    animation: fadeInUp 0.8s ease-out;
+  }
+
+  /* Banner Carousel Animations */
+  @keyframes slideIn {
+    from {
+      opacity: 0;
+      transform: translateX(100%);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes slideOut {
+    from {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    to {
+      opacity: 0;
+      transform: translateX(-100%);
+    }
+  }
+
+  .carousel-slide-enter {
+    animation: slideIn 0.5s ease-in-out;
+  }
+
+  .carousel-slide-exit {
+    animation: slideOut 0.5s ease-in-out;
+  }
+
+  /* Banner Carousel Responsive Styles */
+  .banner-carousel-section {
+    background-color: #f8f6f3;
+    /* Remove full-width treatment for banner carousel */
+    position: relative;
+    z-index: 1;
+  }
+
+  .banner-carousel-container {
+    aspect-ratio: 4/1;
+    max-width: 1280px;
+    width: 100%;
+    height: auto;
+  }
+
+  /* Ensure images cover the container properly */
+  .banner-carousel-container .bg-cover {
+    background-size: cover !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+  }
+
+  @media (max-width: 768px) {
+    .banner-carousel-container {
+      aspect-ratio: 16/9; /* More mobile-friendly aspect ratio */
+      max-width: 100%;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .banner-carousel-container {
+      aspect-ratio: 2/1; /* Even more compact for small phones */
+    }
+  }
+
+  /* Featured Section Styles */
+  .featured-section {
+    position: relative;
+    width: 100vw;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    background-color: #eff6ff; /* Light blue - bg-blue-50 */
+  }
+
+  /* Shop by Brand Section Styles */
+  .shop-by-brand-section {
+    position: relative;
+    width: 100vw;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    background-color: #f8f6f3; /* Consistent background color */
+  }
+
+  /* Brand card image optimization */
+  .shop-by-brand-section img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain !important;
+    object-position: center !important;
+    background-color: white;
+    padding: 8px;
+    border-radius: 8px;
+  }
+
+  /* Shop by Processor Section Styles */
+  .shop-by-processor-section {
+    position: relative;
+    width: 100vw;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    background-color: #eff6ff; /* Light blue - bg-blue-50 */
+  }
+
+  /* Company Logo Section Styles */
+  .company-logo-section {
+    position: relative;
+    width: 100vw;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    background-color: #f8f6f3; /* Consistent background color */
+  }
+
+  /* Shop by OS Section Styles */
+  .shop-by-os-section {
+    position: relative;
+    width: 100vw;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    background-color: #f0f9ff; /* Light blue - bg-sky-50 */
+  }
+
+  /* KPI Section Styles */
+  .kpi-section {
+    position: relative;
+    width: 100vw;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    background-color: #f8f6f3; /* Consistent background color */
+  }
+
+  /* Newsletter Section Styles */
+  .newsletter-section {
+    position: relative;
+    width: 100vw;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    background-color: #0b1b3a; /* Dark blue */
+    background-image:
+      radial-gradient(1200px 600px at 50% -10%, rgba(59, 130, 246, 0.15), transparent),
+      radial-gradient(900px 480px at 100% 20%, rgba(2, 132, 199, 0.12), transparent);
+  }
+
+  /* Company Logos Scrolling Animation */
+  @keyframes scrollLogos {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  .company-logos-scroll {
+    animation: scrollLogos 20s linear infinite;
+    will-change: transform;
+  }
+
+  .company-logos-scroll:hover {
+    animation-play-state: paused;
+  }
+
+  /* Mobile animation optimizations */
+  @media (max-width: 768px) {
+    .company-logos-scroll {
+      animation: scrollLogos 18s linear infinite; /* Slightly faster on mobile */
+    }
+  }
+
+  /* Hero Section Styles */
+  .home-hero {
+    position: relative;
+    width: 100vw;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+    min-height: 100vh;
+    min-height: 100dvh; /* Dynamic viewport height for mobile */
+    overflow: hidden; /* Prevent overflow */
+  }
+
+  .home-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('/hero-section/hero-image-1.webp') center/cover;
+    background-attachment: fixed;
+    opacity: 0.3;
+    z-index: 0;
+  }
+
+  /* Mobile optimizations */
+  @media (max-width: 768px) {
+    .home-hero::before {
+      background-attachment: scroll; /* Better performance on mobile */
+    }
+
+    .home-hero {
+      min-height: 100vh;
+      min-height: 100svh; /* Small viewport height for mobile */
+    }
+  }
+
+  /* Prevent zoom on mobile */
+  @media (max-width: 768px) {
+    .home-hero {
+      transform: translateZ(0);
+      -webkit-transform: translateZ(0);
+    }
+
+    /* Better touch targets */
+    .home-hero button {
+      min-height: 44px; /* iOS recommended touch target size */
+      min-width: 44px;
+    }
+
+    /* Prevent text selection on buttons */
+    .home-hero button {
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+    }
+  }
+}
